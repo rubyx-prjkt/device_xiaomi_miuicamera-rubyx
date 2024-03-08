@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arian <arian.kulmer@web.de>
+Date: Fri, 8 Mar 2024 02:11:53 +0100
+Subject: [PATCH 05/20] Support third-party galleries
+
+Change-Id: Ia21a9a7172992492a362bb3df6ec2c2bf71cbad3
+---
+ .../com/android/camera/GalleryHelper.smali           | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/smali_classes5/com/android/camera/GalleryHelper.smali b/smali_classes5/com/android/camera/GalleryHelper.smali
+index 1c05717c..2fe937b1 100644
+--- a/smali_classes5/com/android/camera/GalleryHelper.smali
++++ b/smali_classes5/com/android/camera/GalleryHelper.smali
+@@ -1006,11 +1006,9 @@
+     .line 20
+     .line 21
+     .line 22
+-    const-string v0, "com.miui.gallery"
++    const-string v0, "android.intent.category.APP_GALLERY"
+ 
+-    .line 23
+-    .line 24
+-    invoke-virtual {p0, v0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++    invoke-virtual {p0, v0}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 25
+     .line 26
+@@ -1217,12 +1215,6 @@
+     .line 79
+     .line 80
+     :goto_0
+-    const-string p1, "com.miui.gallery"
+-
+-    .line 81
+-    .line 82
+-    invoke-virtual {p0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+-
+     .line 83
+     .line 84
+     .line 85
+-- 
+2.56.1
+
