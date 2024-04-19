@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: danielml <daniel@danielml.dev>
+Date: Fri, 19 Apr 2024 17:32:08 +0200
+Subject: [PATCH 03/20] Assume a global build
+
+Skip Xiaomi's permission dialog, which requires Security Center.
+
+Change-Id: I8962a6e409f5aa30f84fccd482fefe78767069c2
+Signed-off-by: danielml <daniel@danielml.dev>
+---
+ smali_classes2/miuix/os/Build.smali  |  2 +-
+ smali_classes3/o000Oo0/OooO0O0.smali | 31 ++--------------------------
+ 2 files changed, 3 insertions(+), 30 deletions(-)
+
+diff --git a/smali_classes2/miuix/os/Build.smali b/smali_classes2/miuix/os/Build.smali
+index 1bc0f3c6..280ce66a 100644
+--- a/smali_classes2/miuix/os/Build.smali
++++ b/smali_classes2/miuix/os/Build.smali
+@@ -39,7 +39,7 @@
+     .line 12
+     .line 13
+     .line 14
+-    move-result v0
++    const/4 v0, 0x1
+ 
+     .line 15
+     sput-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+diff --git a/smali_classes3/o000Oo0/OooO0O0.smali b/smali_classes3/o000Oo0/OooO0O0.smali
+index 8eef87e6..e64584b7 100644
+--- a/smali_classes3/o000Oo0/OooO0O0.smali
++++ b/smali_classes3/o000Oo0/OooO0O0.smali
+@@ -1863,37 +1863,10 @@
+ .end method
+ 
+ .method public static OooO0o()Z
+-    .locals 2
+-
+-    .line 1
+-    const-string v0, "ro.product.mod_device"
+-
+-    .line 2
+-    .line 3
+-    const-string v1, ""
+-
+-    .line 4
+-    .line 5
+-    invoke-static {v0, v1}, Lcom/xiaomi/camera/util/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    .line 6
+-    .line 7
+-    .line 8
+-    move-result-object v0
+-
+-    .line 9
+-    const-string v1, "_global"
+-
+-    .line 10
+-    .line 11
+-    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++    .locals 1
+ 
+-    .line 12
+-    .line 13
+-    .line 14
+-    move-result v0
++    const/4 v0, 0x1
+ 
+-    .line 15
+     return v0
+ .end method
+ 
+-- 
+2.56.1
+
