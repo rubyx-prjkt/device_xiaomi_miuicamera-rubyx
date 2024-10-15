@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arian <arian.kulmer@web.de>
+Date: Wed, 16 Oct 2024 01:29:58 +0200
+Subject: [PATCH 06/20] Use the standard gallery review action
+
+Change-Id: Ic5abe3c77a62ba12b387a47aaecbe924f71ab0b3
+---
+ smali/com/android/camera/Util.smali                   | 2 +-
+ smali_classes5/com/android/camera/GalleryHelper.smali | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/smali/com/android/camera/Util.smali b/smali/com/android/camera/Util.smali
+index a7970de9..1376bdef 100644
+--- a/smali/com/android/camera/Util.smali
++++ b/smali/com/android/camera/Util.smali
+@@ -224,7 +224,7 @@
+ 
+ .field public static final REQUEST_CODE_OPEN_MIUI_EXTRA_PHOTO:I = 0x8c35
+ 
+-.field public static final REVIEW_ACTION:Ljava/lang/String; = "com.android.camera.action.REVIEW"
++.field public static final REVIEW_ACTION:Ljava/lang/String; = "android.provider.action.REVIEW"
+ 
+ .field public static final REVIEW_ACTION_IN_MULTI_WINDOW:Ljava/lang/String; = "com.android.camera.action.SPILIT_SCREEN_REVIEW"
+ 
+diff --git a/smali_classes5/com/android/camera/GalleryHelper.smali b/smali_classes5/com/android/camera/GalleryHelper.smali
+index 2fe937b1..12e037df 100644
+--- a/smali_classes5/com/android/camera/GalleryHelper.smali
++++ b/smali_classes5/com/android/camera/GalleryHelper.smali
+@@ -1074,7 +1074,7 @@
+     move-result p0
+ 
+     .line 9
+-    const-string v0, "com.android.camera.action.REVIEW"
++    const-string v0, "android.provider.action.REVIEW"
+ 
+     .line 10
+     .line 11
+-- 
+2.56.1
+
