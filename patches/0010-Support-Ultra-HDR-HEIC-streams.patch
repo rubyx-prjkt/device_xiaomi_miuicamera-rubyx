@@ -1,0 +1,255 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arian <arian.kulmer@web.de>
+Date: Sat, 26 Apr 2025 17:58:26 +0200
+Subject: [PATCH 10/20] Support Ultra HDR HEIC streams
+
+Pass the three extra StreamConfigurationMap arguments added in Android
+15 QPR2 (SDK 35). HyperOS waits until SDK 36 to use this constructor.
+
+https://github.com/LineageOS/android_frameworks_base/commit/ba41b51131af923a797480a6e707d390d39852c2
+
+Change-Id: I884ba50a2f468060b841d464b6b9e33e846b45d5
+---
+ .../camera2/CameraConstructCompat.smali       | 223 ++++++++++++++++++
+ 1 file changed, 223 insertions(+)
+
+diff --git a/smali_classes4/com/xiaomi/compat/camera2/CameraConstructCompat.smali b/smali_classes4/com/xiaomi/compat/camera2/CameraConstructCompat.smali
+index 8bf7d0d8..2a6d3fde 100644
+--- a/smali_classes4/com/xiaomi/compat/camera2/CameraConstructCompat.smali
++++ b/smali_classes4/com/xiaomi/compat/camera2/CameraConstructCompat.smali
+@@ -62,9 +62,232 @@
+     return-object v6
+ .end method
+ 
++.method private static newStreamConfigurationMapV35([Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/HighSpeedVideoConfiguration;Landroid/hardware/camera2/params/ReprocessFormatsMap;Z)Landroid/hardware/camera2/params/StreamConfigurationMap;
++    .locals 6
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x23
++
++    if-lt v0, v1, :cond_unsupported
++
++    :try_start_0
++    const/16 v0, 0x15
++
++    new-array v1, v0, [Ljava/lang/Class;
++
++    const/16 v4, 0x0
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x1
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x2
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x3
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x4
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x5
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x6
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x7
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x8
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x9
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xa
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xb
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xc
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xd
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xe
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0xf
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfiguration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x10
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++    const/16 v4, 0x11
++
++    const-class v3, [Landroid/hardware/camera2/params/StreamConfigurationDuration;
++
++    aput-object v3, v1, v4
++
++    const/16 v4, 0x12
++
++    const-class v3, [Landroid/hardware/camera2/params/HighSpeedVideoConfiguration;
++
++    aput-object v3, v1, v4
++
++    const/16 v4, 0x13
++
++    const-class v3, Landroid/hardware/camera2/params/ReprocessFormatsMap;
++
++    aput-object v3, v1, v4
++
++    const/16 v4, 0x14
++
++    sget-object v3, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++
++    aput-object v3, v1, v4
++
++    const-class v2, Landroid/hardware/camera2/params/StreamConfigurationMap;
++
++    invoke-virtual {v2, v1}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
++
++    move-result-object v2
++
++    const/4 v3, 0x1
++
++    invoke-virtual {v2, v3}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V
++
++    new-array v5, v0, [Ljava/lang/Object;
++
++    const/16 v4, 0x0
++
++    aput-object p0, v5, v4
++    const/16 v4, 0x1
++
++    aput-object p1, v5, v4
++    const/16 v4, 0x2
++
++    aput-object p2, v5, v4
++    const/16 v4, 0x3
++
++    aput-object p3, v5, v4
++    const/16 v4, 0x4
++
++    aput-object p4, v5, v4
++    const/16 v4, 0x5
++
++    aput-object p5, v5, v4
++    const/16 v4, 0x6
++
++    aput-object p6, v5, v4
++    const/16 v4, 0x7
++
++    aput-object p7, v5, v4
++    const/16 v4, 0x8
++
++    aput-object p8, v5, v4
++    const/16 v4, 0x9
++
++    aput-object p9, v5, v4
++    const/16 v4, 0xa
++
++    aput-object p10, v5, v4
++    const/16 v4, 0xb
++
++    aput-object p11, v5, v4
++
++    const/16 v4, 0x12
++
++    aput-object p12, v5, v4
++
++    const/16 v4, 0x13
++
++    aput-object p13, v5, v4
++
++    invoke-static/range {p14 .. p14}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object v3
++
++    const/16 v4, 0x14
++
++    aput-object v3, v5, v4
++
++    invoke-virtual {v2, v5}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/hardware/camera2/params/StreamConfigurationMap;
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "CameraConstructCompat"
++
++    const-string v2, "Failed to construct config map with the SDK 35 ctor, falling back"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :cond_unsupported
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
+ .method public static getStreamConfigurationMap([Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/HighSpeedVideoConfiguration;Landroid/hardware/camera2/params/ReprocessFormatsMap;Z)Landroid/hardware/camera2/params/StreamConfigurationMap;
+     .locals 22
+ 
++    invoke-static/range {p0 .. p14}, Lcom/xiaomi/compat/camera2/CameraConstructCompat;->newStreamConfigurationMapV35([Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfiguration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/StreamConfigurationDuration;[Landroid/hardware/camera2/params/HighSpeedVideoConfiguration;Landroid/hardware/camera2/params/ReprocessFormatsMap;Z)Landroid/hardware/camera2/params/StreamConfigurationMap;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_legacy_ctor
++
++    return-object v0
++
++    :cond_legacy_ctor
++
+     .line 1
+     const-class v0, Landroid/hardware/camera2/params/StreamConfigurationMap;
+ 
+-- 
+2.56.1
+
