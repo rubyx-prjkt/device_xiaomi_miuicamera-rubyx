@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChrisCatto <chriscatto@proton.me>
+Date: Sun, 25 Oct 2026 14:27:38 +0200
+Subject: [PATCH 12/20] Remove duplicate secure camera entry
+
+Assisted-by: LLM
+Change-Id: I69ea573a6dcd08126b74004c70adec6b36343bbd
+Signed-off-by: ChrisCatto <chriscatto@proton.me>
+---
+ AndroidManifest.xml | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 1869530f..5894245f 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -134,6 +134,7 @@
+             <intent-filter>
+                 <action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE"/>
+                 <category android:name="android.intent.category.DEFAULT"/>
++                <category android:name="android.intent.category.VOICE"/>
+             </intent-filter>
+             <intent-filter>
+                 <action android:name="com.xiaomi.camera.action.VIDEO_CAST"/>
+@@ -173,11 +174,6 @@
+                 <category android:name="android.intent.category.DEFAULT"/>
+                 <category android:name="android.intent.category.VOICE"/>
+             </intent-filter>
+-            <intent-filter>
+-                <action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.VOICE"/>
+-            </intent-filter>
+         </activity>
+         <activity android:configChanges="mcc|mnc|keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/camera_label" android:name="com.android.camera.CameraPreferenceActivity" android:screenOrientation="behind" android:theme="@style/ThemeCameraSettingsMiuiX">
+             <intent-filter android:priority="60">
+-- 
+2.56.1
+
