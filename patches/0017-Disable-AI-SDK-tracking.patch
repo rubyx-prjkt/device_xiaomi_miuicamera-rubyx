@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+Date: Sat, 14 Nov 2026 22:28:27 +0530
+Subject: [PATCH 17/20] Disable AI SDK tracking
+
+Turn the AI SDK's tracking off by default.
+
+Change-Id: I10d84c90af6eab5704892a80bb5938d47240b17f
+Signed-off-by: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+---
+ smali_classes4/com/xiaomi/ai/core/AivsConfig.smali | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/smali_classes4/com/xiaomi/ai/core/AivsConfig.smali b/smali_classes4/com/xiaomi/ai/core/AivsConfig.smali
+index 344a1fd5..9ceec2bc 100644
+--- a/smali_classes4/com/xiaomi/ai/core/AivsConfig.smali
++++ b/smali_classes4/com/xiaomi/ai/core/AivsConfig.smali
+@@ -733,8 +733,12 @@
+ 
+     .line 370
+     .line 371
++    const/4 v3, 0x0
++
+     invoke-virtual {p0, v0, v3}, Lcom/xiaomi/ai/core/AivsConfig;->putBoolean(Ljava/lang/String;Z)V
+ 
++    const/4 v3, 0x1
++
+     .line 372
+     .line 373
+     .line 374
+-- 
+2.56.1
+
