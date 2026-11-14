@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+Date: Sat, 14 Nov 2026 22:28:25 +0530
+Subject: [PATCH 01/20] Move classes to classes5
+
+classes.dex is at the 64K method limit, so move CameraIntentManager
+and GalleryHelper to classes5 to make room for the following patches.
+
+Change-Id: Ibe816c6e4a4fefe05497049e9a958004f60acb14
+Signed-off-by: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+---
+ .../com/android/camera/CameraIntentManager.smali                  | 0
+ {smali => smali_classes5}/com/android/camera/GalleryHelper.smali  | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename {smali => smali_classes5}/com/android/camera/CameraIntentManager.smali (100%)
+ rename {smali => smali_classes5}/com/android/camera/GalleryHelper.smali (100%)
+
+diff --git a/smali/com/android/camera/CameraIntentManager.smali b/smali_classes5/com/android/camera/CameraIntentManager.smali
+similarity index 100%
+rename from smali/com/android/camera/CameraIntentManager.smali
+rename to smali_classes5/com/android/camera/CameraIntentManager.smali
+diff --git a/smali/com/android/camera/GalleryHelper.smali b/smali_classes5/com/android/camera/GalleryHelper.smali
+similarity index 100%
+rename from smali/com/android/camera/GalleryHelper.smali
+rename to smali_classes5/com/android/camera/GalleryHelper.smali
+-- 
+2.56.1
+
