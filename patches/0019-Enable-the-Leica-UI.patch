@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+Date: Sat, 14 Nov 2026 22:28:27 +0530
+Subject: [PATCH 19/20] Enable the Leica UI
+
+Use the Leica theme, styles and watermark on ruby, like zizhan. The
+styles don't change photos, ruby's HAL doesn't support them.
+
+Change-Id: Icb49b25424e5b2051aa6d79e75cec3ee11b2ef8b
+Signed-off-by: rajdeep-3305 <rajdeepbiswas3305@gmail.com>
+---
+ smali_classes3/com/mi/device/Ruby.smali | 26 ++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes3/com/mi/device/Ruby.smali b/smali_classes3/com/mi/device/Ruby.smali
+index e43f6afe..91a3b34d 100644
+--- a/smali_classes3/com/mi/device/Ruby.smali
++++ b/smali_classes3/com/mi/device/Ruby.smali
+@@ -584,7 +584,7 @@
+     .locals 0
+ 
+     .line 1
+-    const/4 p0, 0x1
++    const/4 p0, 0x0
+ 
+     .line 2
+     return p0
+@@ -1828,3 +1828,27 @@
+     .line 2
+     return p0
+ .end method
++
++.method public o000OO00()Ljava/lang/String;
++    .locals 0
++
++    const-string p0, "cv.MiThemeCompatCV"
++
++    return-object p0
++.end method
++
++.method public o00oo00O()Z
++    .locals 0
++
++    const/4 p0, 0x1
++
++    return p0
++.end method
++
++.method public o00Oo000()Z
++    .locals 0
++
++    const/4 p0, 0x1
++
++    return p0
++.end method
+-- 
+2.56.1
+
