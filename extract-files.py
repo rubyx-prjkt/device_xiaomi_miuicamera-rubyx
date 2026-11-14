@@ -39,7 +39,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.graphics.common-V5-ndk.so','android.hardware.graphics.common-V6-ndk.so'),
         
     'system_ext/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('patches/MIUICamera.patch'),
+        .apktool_patch('patches'),
 }
 
 module = ExtractUtilsModule(

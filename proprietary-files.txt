@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from ruby V2.0.2.0 UMOMIXM
+# All unpinned blobs below are extracted from ruby OS2.0.16.0.UMOMIXM
 
 product/priv-app/MiuiCamera/MiuiCamera.apk:system_ext/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Snap,Camera2,Aperture
 
